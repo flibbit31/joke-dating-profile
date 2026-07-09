@@ -1,0 +1,66 @@
+<form id="profile-form" #f="ngForm" (ngSubmit)="onSubmit(f)">
+    <div class="row">
+        <div class="col-sm-3">
+            <label for="first-name">First Name</label>
+            <input
+                type="text"
+                id="first-name"
+                name="first-name"
+                class="form-control"
+                [ngModel]="profile?.firstName"
+                required>
+        </div>
+
+        <div class="col-sm-3">
+            <label for="middle-name">Middle Name</label>
+            <input
+                type="text"
+                id="middle-name"
+                name="middle-name"
+                [ngModel]="profile?.middleName">
+        </div>
+
+        <div class="col-sm-3">
+            <label for="last-name">Last Name</label>
+            <input
+                type="text"
+                id="last-name"
+                name="last-name"
+                [ngModel]="profile?.lastName">
+        </div>
+
+        <div class="col-sm-3">
+            <label for="nick-name">Nick Name</label>
+            <input
+                type="text"
+                id="nick-name"
+                name="nick-name"
+                [ngModel]="profile?.nickName">
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-3">
+            <label for="hobby">Favorite Hobby</label>
+            <input
+                type="text"
+                id="hobby"
+                name="hobby"
+                [ngModel]="profile?.hobby">
+        </div>
+
+        <div class="col-sm-3">
+            <label for="color">Favorite Color</label>
+            <select id="color" name="color" ngModel>
+                <option *ngFor="let colorOption of colors"
+                [selected]="colorOption === profile?.color">
+                {{colorOption}}
+            </option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <button class="btn btn-success" type="submit">Submit</button>
+    </div>
+</form>
