@@ -1,40 +1,40 @@
 <form id="profile-form" #f="ngForm" (ngSubmit)="onSubmit(f)">
     <div class="row">
         <div class="col-sm-3">
-            <label for="first-name">First Name</label>
+            <label for="firstName">First Name</label>
             <input
                 type="text"
-                id="first-name"
-                name="first-name"
+                id="firstName"
+                name="firstName"
                 class="form-control"
                 [ngModel]="profile?.firstName"
                 required>
         </div>
 
         <div class="col-sm-3">
-            <label for="middle-name">Middle Name</label>
+            <label for="middleName">Middle Name</label>
             <input
                 type="text"
-                id="middle-name"
-                name="middle-name"
+                id="middleName"
+                name="middleName"
                 [ngModel]="profile?.middleName">
         </div>
 
         <div class="col-sm-3">
-            <label for="last-name">Last Name</label>
+            <label for="lastName">Last Name</label>
             <input
                 type="text"
-                id="last-name"
-                name="last-name"
+                id="lastName"
+                name="lastName"
                 [ngModel]="profile?.lastName">
         </div>
 
         <div class="col-sm-3">
-            <label for="nick-name">Nick Name</label>
+            <label for="nickName">Nick Name</label>
             <input
                 type="text"
-                id="nick-name"
-                name="nick-name"
+                id="nickName"
+                name="nickName"
                 [ngModel]="profile?.nickName">
         </div>
     </div>
@@ -57,6 +57,24 @@
                 {{colorOption}}
             </option>
             </select>
+        </div>
+
+        <div class="col-sm-3">
+            <label for="food">Favorite Food</label>
+            <input
+                type="text"
+                id="food"
+                name="food"
+                [ngModel]="profile?.food">
+        </div>
+
+        <div class="col-sm-3">
+            <label for="chickenJoke">Favorite Chicken Joke</label>
+            <input
+                type="text"
+                id="chickenJoke"
+                name="chickenJoke"
+                [ngModel]="profile?.chickenJoke">
         </div>
     </div>
 
