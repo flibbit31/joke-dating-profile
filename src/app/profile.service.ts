@@ -54,7 +54,7 @@ export class ProfileService {
       { headers: headers }
     ).subscribe((responseData) => {
       this.profiles.push(responseData.profile);
-      console.log(this.profiles);
+      //console.log(this.profiles);
       this.profileListChangedEvent.next(this.profiles.slice());
     });
   }

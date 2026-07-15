@@ -18,7 +18,8 @@ export class ProfileListComponent implements OnInit, OnDestroy {
   constructor(private profileService: ProfileService) {}
 
   ngOnInit() {
-    //this.profileService.getProfiles();
+    console.log('Loading list');
+    this.profileService.getProfiles();
 
     this.subscription = this.profileService.profileListChangedEvent.subscribe(
       (profilesList: Profile[]) => {

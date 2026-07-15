@@ -43,6 +43,14 @@ app.use('/', index);
 app.use('/profiles', profilesRoutes);
 
 // set up database
+try {
+    mongoose.connect('mongodb://localhost:27017/jdp');
+    console.log('Successfully connected to database.');
+}
+catch(err) {
+    console.log('Failed to connnect to database: ' + err);
+
+}
 
 // All non-defined routes should go to the Angular index page
 app.get('/{*splat}', (req, res) => {
