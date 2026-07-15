@@ -9,6 +9,7 @@ import { HeaderComponent } from './header/header.component';
 import { ProfileFormComponent } from './profile-form/profile-form.component';
 import { ProfileListComponent } from './profile-list/profile-list.component';
 import { ProfileItemComponent } from './profile-item/profile-item.component';
+import { ProfileViewComponent } from './profile-view/profile-view.component';
 
 @NgModule({
   declarations: [
@@ -17,6 +18,7 @@ import { ProfileItemComponent } from './profile-item/profile-item.component';
     ProfileFormComponent,
     ProfileListComponent,
     ProfileItemComponent,
+    ProfileViewComponent,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule, HttpClientModule],
   providers: [provideBrowserGlobalErrorListeners()],

@@ -17,7 +17,7 @@ router.put('/:id', (req, res, next) => {
 
 router.delete('/:id', (req, res, next) => {
     res.status(204).json({
-        message: 'DELETE request test successful', profile: null
+        message: 'DELETE request test successful', profile: req.body
     });
 });
 

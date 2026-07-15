@@ -17,6 +17,7 @@
                 type="text"
                 id="middleName"
                 name="middleName"
+                class="form-control"
                 [ngModel]="profile?.middleName">
         </div>
 
@@ -26,6 +27,7 @@
                 type="text"
                 id="lastName"
                 name="lastName"
+                class="form-control"
                 [ngModel]="profile?.lastName">
         </div>
 
@@ -35,6 +37,7 @@
                 type="text"
                 id="nickName"
                 name="nickName"
+                class="form-control"
                 [ngModel]="profile?.nickName">
         </div>
     </div>
@@ -46,12 +49,13 @@
                 type="text"
                 id="hobby"
                 name="hobby"
+                class="form-control"
                 [ngModel]="profile?.hobby">
         </div>
 
         <div class="col-sm-3">
             <label for="color">Favorite Color</label>
-            <select id="color" name="color" ngModel>
+            <select id="color" name="color" ngModel class="form-control">
                 <option *ngFor="let colorOption of colors"
                 [selected]="colorOption === profile?.color">
                 {{colorOption}}
@@ -65,17 +69,49 @@
                 type="text"
                 id="food"
                 name="food"
+                class="form-control"
                 [ngModel]="profile?.food">
         </div>
 
         <div class="col-sm-3">
             <label for="chickenJoke">Favorite Chicken Joke</label>
-            <input
-                type="text"
+            <textarea
                 id="chickenJoke"
                 name="chickenJoke"
-                [ngModel]="profile?.chickenJoke">
+                class="form-control"
+                [ngModel]="profile?.chickenJoke"></textarea>
         </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-3">
+            <label for="greenFlag">Biggest Green Flag</label>
+            <textarea 
+                id="greenFlag"
+                name="greenFlag"
+                class="form-control"
+                [ngModel]="profile?.greenFlag"></textarea>
+        </div>
+        <div class="col-sm-3">
+            <label for="redFlag">Biggest Red Flag</label>
+            <textarea
+                id="redFlag"
+                name="redFlag"
+                class="form-control"
+                [ngModel]="profile?.redFlag"></textarea>
+        </div>
+        <div class="col-sm-6">
+            <label for="mathProblem">If two toy trains are heading to an intersection at a combined speed of 130 MPH,
+                what is the percent chance they will collide?                  
+            </label>
+            <input 
+                type="number"
+                id="mathProblem"
+                name="mathProblem"
+                class="form-control"
+                [ngModel]="profile?.mathProblem">
+        </div>
+
     </div>
 
     <div class="row">

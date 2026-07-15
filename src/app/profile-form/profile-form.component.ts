@@ -50,7 +50,8 @@ export class ProfileFormComponent {
     const value = form.value;
     const newProfile = new Profile(
       null, value.firstName, value.middleName, value.lastName, value.nickName,
-      value.hobby, value.color, value.food, value.chickenJoke);
+      value.hobby, value.color, value.food, value.chickenJoke,
+      value.greenFlag, value.redFlag, value.mathProblem);
 
     console.log(newProfile);
 

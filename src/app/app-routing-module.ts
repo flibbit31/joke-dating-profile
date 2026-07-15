@@ -3,15 +3,13 @@ import { RouterModule, Routes } from '@angular/router';
 
 import { ProfileFormComponent } from './profile-form/profile-form.component';
 import { ProfileListComponent } from './profile-list/profile-list.component';
-//import { ProfileViewComponent } from './profile-view/profile-view.component';
+import { ProfileViewComponent } from './profile-view/profile-view.component';
 
 const routes: Routes = [
-  {path: 'list', component: ProfileListComponent, children: [
-    //{path: ':id', component: ProfileViewComponent}
-  ] },
-  {path: 'profile', component: ProfileFormComponent, children: [
-    {path: ':id', component: ProfileFormComponent}
-  ] }
+  {path: 'list', component: ProfileListComponent },
+  {path: 'list/:id', component: ProfileViewComponent},
+  {path: 'profile', component: ProfileFormComponent },
+  {path: 'profile/:id', component: ProfileFormComponent}
 ];
 
 @NgModule({

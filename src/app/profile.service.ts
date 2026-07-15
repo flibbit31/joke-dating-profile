@@ -84,6 +84,23 @@ export class ProfileService {
     });
   }
 
+  deleteProfile(profile: Profile) {
+    if (!profile) {
+      return;
+    }
+
+    const pos = this.profiles.indexOf(profile);
+    if (pos < 0) {
+      return;
+    }
+
+    this.httpClient.delete<{ message: String, profile: Profile }>('http://localhost:3000/profiles/' + profile.id)
+    .subscribe((responseData) => {
+      this.profiles.splice(pos, 1);
+      this.profileListChangedEvent.next(this.profiles.slice());
+    });
+  }
+
   getProfile(id: string) {
     for (const profile of this.profiles) {
       if (profile.id === id) {
