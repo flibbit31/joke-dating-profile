@@ -11,6 +11,7 @@ export class ProfileService {
   profiles: Profile[] = [];
 
   profileListChangedEvent = new Subject<Profile[]>();
+  profileRetrievedEvent = new Subject<Profile>();
 
   constructor(private httpClient: HttpClient) {}
 
@@ -27,6 +28,23 @@ export class ProfileService {
     }
     
     return maxId.toString();
+  }
+
+  /*getProfile(id: string) {
+    for (const profile of this.profiles) {
+      if (profile.id === id) {
+        return profile;
+      }
+    }
+
+    return null;
+  }*/
+
+  getProfile(id: string) {
+    this.httpClient.get<{ message: String, profile: Profile }>('http://localhost:3000/profiles/' + id)
+      .subscribe((responseData) => {
+        this.profileRetrievedEvent.next(JSON.parse(JSON.stringify(responseData.profile)));
+    });
   }
 
   getProfiles() {
@@ -64,7 +82,7 @@ export class ProfileService {
       return;
     }
 
-    const pos = this.profiles.indexOf(originalProfile);
+    const pos = this.profiles.findIndex((element) => element.id === originalProfile.id);
     if(pos < 0) {
       return;
     }
@@ -86,10 +104,11 @@ export class ProfileService {
 
   deleteProfile(profile: Profile) {
     if (!profile) {
+      console.log('return 1');
       return;
     }
 
-    const pos = this.profiles.indexOf(profile);
+    const pos = this.profiles.findIndex((element) => element.id === profile.id);
     if (pos < 0) {
       return;
     }
@@ -99,15 +118,5 @@ export class ProfileService {
       this.profiles.splice(pos, 1);
       this.profileListChangedEvent.next(this.profiles.slice());
     });
-  }
-
-  getProfile(id: string) {
-    for (const profile of this.profiles) {
-      if (profile.id === id) {
-        return profile;
-      }
-    }
-
-    return null;
   }
 }

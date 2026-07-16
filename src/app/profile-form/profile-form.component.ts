@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { NgForm } from '@angular/forms';
+import { Subscription } from 'rxjs';
 
 import { Profile } from '../profile-model';
 import { ProfileService } from '../profile.service';
@@ -11,16 +12,19 @@ import { ProfileService } from '../profile.service';
   templateUrl: './profile-form.component.html',
   styleUrl: './profile-form.component.css',
 })
-export class ProfileFormComponent {
+export class ProfileFormComponent implements OnInit, OnDestroy {
   profile: Profile;
   originalProfile: Profile;
   editMode = false;
+
+  subscription: Subscription;
 
   colors: string[] = ['red', 'blue', 'yellow', 'green', 'purple', 'orange'];
 
   constructor(private profileService: ProfileService, 
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private changeDetectorRef: ChangeDetectorRef
   ) {}
 
   ngOnInit() {
@@ -32,17 +36,37 @@ export class ProfileFormComponent {
           return;
         }
 
-        this.originalProfile = this.profileService.getProfile(id);
+        //asyncronous retrieval process
+        this.profileService.getProfile(id);
+        this.subscription = this.profileService.profileRetrievedEvent.subscribe(
+          (retrievedProfile: Profile) => {
+            this.originalProfile = retrievedProfile;
+            if (!this.originalProfile) {
+              return;
+            }
+
+            this.editMode = true;
+            this.profile = JSON.parse(JSON.stringify(this.originalProfile));
+            this.changeDetectorRef.detectChanges();
+          }
+        );
+
+        /*this.originalProfile = this.profileService.getProfile(id);
         if (this.originalProfile === undefined || this.originalProfile === null) {
           return;
         }
 
         this.editMode = true;
         this.profile = JSON.parse(JSON.stringify(this.originalProfile));
-
-        // Allow getProfile() to retrieve from server asynchronously
+        */
       }
     );
+  }
+
+  ngOnDestroy() {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
   }
 
   onSubmit(form: NgForm) {

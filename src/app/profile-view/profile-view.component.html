@@ -1,18 +1,25 @@
-<h1>Profile for {{ profile?.firstName }}</h1>
-<p>Hi. My name is {{ profile?.firstName }} {{ profile?.middleName }} {{ profile?.lastName }},</p>
-<p>but my friends all call me {{ profile?.nickName }} for some reason.</p>
-<p>Most days you can find me {{ profile?.hobby }} while eating {{ profile?.color }} {{ profile?.food }}.</p>
-<p>However, I really love chicken. Which reminds me:
-    {{ profile?.chickenJoke }}
-</p>
-<p>I look for {{ profile?.greenFlag }} in a date,
-    but can't stand {{ profile?.redFlag }}.
-</p>
-<p>Fun Fact about me: When I was a kid playing with trains,
-    {{ profile?.mathProblem }}% of the time they would explode when crashing into each other.
-</p>
-<hr>
-<div>
-    <a class="btn btn-info" (click)="onEdit()">Edit Original Form</a>
-    <a class="btn btn-danger" (click)="onDelete()">Delete Profile</a>
+<div class="card bg-light">
+    <div class="card-header">
+        <h1>Profile for {{ profile?.firstName }}</h1>
+    </div>
+    <div class="card-body">
+        <p>Hi. My name is {{ profile?.firstName }} {{ profile?.middleName }} {{ profile?.lastName }},</p>
+        <p>but my friends all call me {{ profile?.nickName }} for some reason.</p>
+        <p>Most days you can find me {{ profile?.hobby }} while eating {{ profile?.color }} {{ profile?.food }}.</p>
+        <p>However, I really love chicken. Which reminds me:
+            {{ profile?.chickenJoke }}
+        </p>
+        <p>I look for {{ profile?.greenFlag }} in a date,
+            but can't stand {{ profile?.redFlag }} in a date.
+        </p>
+        <p>Fun Fact about me: When I was a kid playing with trains,
+            {{ profile?.mathProblem }}% of the time they would explode when crashing into each other.
+        </p>
+    </div>
+    <div class="card-footer">
+        <a class="btn btn-info" (click)="onEdit()">Edit Original Form</a>
+        <a class="btn btn-danger" (click)="onDelete()">Delete Profile</a>
+    </div>
 </div>
+
+

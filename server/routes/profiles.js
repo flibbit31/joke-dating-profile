@@ -38,6 +38,22 @@ router.post('/', (req, res, next) => {
     });
 });
 
+router.get('/:id', (req, res, next) => {
+    Profile.findOne({ id: req.params.id })
+    .then(profile => {
+        res.status(200).json({
+            message: 'Retrieved profile',
+            profile: profile
+        });
+    })
+    .catch(error => {
+        res.status(500).json({
+            message: 'An error occurred',
+            error: error
+        });
+    });
+});
+
 router.put('/:id', (req, res, next) => {
     Profile.findOne({ id: req.params.id })
     .then(profile => {
