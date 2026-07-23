@@ -1,9 +1,7 @@
-<div class="panel-body">
-    <div class="center-panel">
-        <app-profile-item
-            *ngFor="let currentProfile of profiles"
-            [profile] = "currentProfile">
-        </app-profile-item>
-    </div>
-</div>
+<h1>Profile List</h1>
+<app-profile-item
+    *ngFor="let currentProfile of profiles"
+    [profile] = "currentProfile">
+</app-profile-item>
+
 <router-outlet></router-outlet>

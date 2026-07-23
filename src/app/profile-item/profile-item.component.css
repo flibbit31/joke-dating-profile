@@ -1,0 +1,8 @@
+.itemAnchor {
+    font-size: 1.5rem;
+    border: 1px solid grey;
+    display: inline;
+    margin: 10px;
+    float: left;
+    padding: .5rem;
+}

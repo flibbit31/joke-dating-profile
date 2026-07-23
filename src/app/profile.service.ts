@@ -27,6 +27,7 @@ export class ProfileService {
       }
     }
     
+    maxId++;
     return maxId.toString();
   }
 
